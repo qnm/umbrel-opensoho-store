@@ -4,13 +4,15 @@ storage:
   dataRoot: data
 category: networking
 name: OpenSOHO
-version: "0.16.0"
+version: "0.16.0-patch.1"
 tagline: Lightweight network management for OpenWRT devices
 icon: https://raw.githubusercontent.com/rubenbe/opensoho/main/logo.svg
 description: >-
   Sign in with the username and password shown in Umbrel. Point your OpenWRT
   devices at http://<umbrel-ip>:18090 so OpenSOHO sees their real IP
-  addresses. Their shared secret is the same password.
+  addresses. They register with a shared secret, which is not the password
+  shown in Umbrel. To read it, see
+  https://github.com/qnm/umbrel-opensoho-store#opensoho-shared-secret
 
 
   OpenSOHO is a lightweight network management system for small office/home
@@ -28,9 +30,17 @@ description: >-
   Compatible with openwisp-config and openwisp-monitoring packages on
   OpenWRT 24.10.x DSA.
 releaseNotes: >-
-  Important: the OpenSOHO web UI now requires your Umbrel login. Devices can
-  no longer connect on port 8090. Before you update, point every OpenWRT
-  device at port 18090, for example http://<umbrel-ip>:18090.
+  Security: the shared secret that devices register with is now separate from
+  the admin password. Use the new secret for new devices and for any device
+  you register again. Devices that are already registered use their own key
+  and keep working. To read the new secret, see
+  https://github.com/qnm/umbrel-opensoho-store#opensoho-shared-secret
+
+
+  If you update from 0.15 or older: the OpenSOHO web UI now requires your
+  Umbrel login. Devices can no longer connect on port 8090. Before you update,
+  point every OpenWRT device at port 18090, for example
+  http://<umbrel-ip>:18090.
 
 
   - History of AP CPU and memory, and of WiFi client traffic and signal. It
